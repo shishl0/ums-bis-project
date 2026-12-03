@@ -1,0 +1,24 @@
+# PostgreSQL for local development. The password comes from .env:
+#   cp .env.example .env
+#   docker compose up -d db
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: project-ums-db
+    environment:
+      POSTGRES_DB: project_ums
+      POSTGRES_USER: ums
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?copy .env.example to .env and set DB_PASSWORD}
+    ports:
+      - "5435:5432"
+    volumes:
+      - project-ums-pgdata:/var/lib/postgresql/data
+      - ./seed/test-db.sql:/docker-entrypoint-initdb.d/01-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ums -d project_ums"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  project-ums-pgdata:
