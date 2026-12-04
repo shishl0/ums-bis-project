@@ -1,0 +1,13 @@
+# Settings with passwords: copy .env.example to .env
+.env
+
+# Real data from WSP stays on this computer
+/data/wsp/
+
+# Build output
+/project-ums
+/bin/
+/deploy/build/
+*.out
+
+.DS_Store
